@@ -1,0 +1,7 @@
+---
+- name: Test connectivity
+  hosts: all
+  become: no
+  tasks:
+    - name: Ping all hosts
+      ping:

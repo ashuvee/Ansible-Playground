@@ -1,0 +1,42 @@
+version: '3.8'
+
+networks:
+  ansible-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+
+services:
+  ansible-control:
+    build:
+      context: .
+      dockerfile: Dockerfile.ansible
+    container_name: ansible-control
+    networks:
+      - ansible-net
+    volumes:
+      - ./ansible:/etc/ansible
+    command: tail -f /dev/null # Keep container running
+
+  web1:
+    build:
+      context: .
+      dockerfile: Dockerfile.target
+    container_name: web1
+    networks:
+      ansible-net:
+        ipv4_address: 172.20.0.11
+    depends_on:
+      - ansible-control
+
+  web2:
+    build:
+      context: .
+      dockerfile: Dockerfile.target
+    container_name: web2
+    networks:
+      ansible-net:
+        ipv4_address: 172.20.0.12
+    depends_on:
+      - ansible-control

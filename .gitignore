@@ -1,0 +1,3 @@
+# Ignore SSH keys
+ansible/keys/ansible_key
+ansible/keys/ansible_key.pub
